@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutvik Varankar | AI and ML </title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- External Libraries: Chart.js and Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dark-theme">
+
+  <!-- BACKGROUND CANVAS FOR DATA PARTICLES -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <div class="splash-content">
+      <div class="splash-logo">RV</div>
+      <h1 class="splash-name">Rutvik Suryakant Varankar</h1>
+      <!-- NEURAL PULSING LOADER -->
+      <div class="loader">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE/INTERNSHIP MODAL -->
+  <div id="certificateModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+
+      <div class="modal-image-section">
+        <div id="modalImage">📊</div>
+      </div>
+
+      <div class="modal-details-section">
+        <div class="modal-scroll">
+          <span id="modalBadge" class="modal-badge">Google</span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalProvider" class="modal-provider"></p>
+
+          <div class="modal-divider"></div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">About This Credential</h3>
+            <p id="modalDescription" class="modal-description"></p>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">Key Skills Verified</h3>
+            <div id="modalSkills" class="modal-skills"></div>
+          </div>
+
+          <div class="modal-actions">
+            <a id="modalViewLink" href="#" target="_blank" class="modal-btn modal-btn-primary">
+              <i data-lucide="external-link"></i> View Credential
+            </a>
+            <a id="modalVerifyLink" href="#" target="_blank" class="modal-btn modal-btn-secondary">
+              <i data-lucide="shield-check"></i> Verify Credential
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD FRAME CONTAINER -->
+  <div id="main-content" class="dashboard-container hidden">
+
+    <!-- LEFT SIDEBAR NAVIGATION (DESKTOP) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">RV</div>
+        <span class="sidebar-brand-name">Rutvik Varankar</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#about" class="sidebar-link active"><i data-lucide="layout-dashboard"></i> <span>Overview</span></a>
+        <a href="#analytics" class="sidebar-link"><i data-lucide="line-chart"></i> <span>Analytics</span></a>
+        <a href="#skills" class="sidebar-link"><i data-lucide="brain"></i> <span>Skills</span></a>
+        <a href="#research" class="sidebar-link"><i data-lucide="book-open"></i> <span>Research</span></a>
+        <a href="#projects" class="sidebar-link"><i data-lucide="folder-git-2"></i> <span>Projects</span></a>
+        <a href="#certificates" class="sidebar-link"><i data-lucide="award"></i> <span>Credentials</span></a>
+        <a href="#contact" class="sidebar-link"><i data-lucide="mail"></i> <span>Contact</span></a>
+      </nav>
+
+      <div class="theme-toggle-container">
+        <button id="themeToggle" class="theme-toggle-btn">
+          <i data-lucide="sun"></i> <span>Light Mode</span>
+        </button>
+      </div>
+
+      <div class="sidebar-profile">
+        <img src="image/profile.jpg" alt="Rutvik Varankar" class="sidebar-profile-img">
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name">Rutvik Varankar</div>
+          <div class="sidebar-profile-role">AI-ML Enthusiast</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav mobile-nav-only">
+      <a href="#about" class="mobile-nav-link active"><i data-lucide="layout-dashboard"></i><span>Home</span></a>
+      <a href="#analytics" class="mobile-nav-link"><i data-lucide="line-chart"></i><span>Charts</span></a>
+      <a href="#skills" class="mobile-nav-link"><i data-lucide="brain"></i><span>Skills</span></a>
+      <a href="#projects" class="mobile-nav-link"><i data-lucide="folder-git-2"></i><span>Projects</span></a>
+      <a href="#contact" class="mobile-nav-link"><i data-lucide="mail"></i><span>Contact</span></a>
+    </nav>
+
+    <!-- MAIN SCROLLABLE PANEL -->
+    <main class="main-panel">
+
+      <!-- TOP HEADER -->
+      <header class="dashboard-header">
+        <form role="search" class="header-search" onsubmit="event.preventDefault();" aria-label="Portfolio Search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <label for="dashboardSearch" class="sr-only">Search skills, projects, and credentials</label>
+          <input type="search" id="dashboardSearch" class="header-search-input" placeholder="Search skills, projects..."
+            autocomplete="off">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search"
+            style="display: none;">
+            <i data-lucide="x"></i>
+          </button>
+        </form>
+        <div id="searchLiveStatus" class="sr-only" aria-live="polite"></div>
+        <div class="header-actions">
+          <div class="status-widget">
+            <span class="status-dot pulse"></span>
+            <span>Status: Open To Work</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION: OVERVIEW / HERO -->
+      <section id="about" class="hero-dashboard">
+
+        <!-- WELCOME STRIP -->
+        <div class="dashboard-header-row animate">
+          <div class="welcome-text">
+            <h1 class="text-scramble" data-value="Rutvik Varankar">Rutvik Varankar</h1>
+            <p class="subtitle">MCA Student | Artificial Intelligence & Machine Learning Specialization</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE DASHBOARD GRID -->
+        <div class="dashboard-grid">
+
+          <!-- PROFILE BIOGRAPHY CARD (Spans 2 columns on desktop) -->
+          <div class="dashboard-card profile-info-card animate">
+            <div class="profile-card-content">
+              <div class="profile-avatar-container">
+                <div class="profile-avatar-glow"></div>
+                <img src="image/profile.jpg" alt="Rutvik Varankar" class="profile-avatar">
+              </div>
+
+              <div class="profile-bio">
+                <p class="bio-text">
+                  I am a passionate Computer Science student interested in Artificial Intelligence, and
+                  Machine Learning. Skilled in Python, SQL, NumPy, Pandas, Scikit-learn, NLTK and TensorFlow, I enjoy
+                  solving complex problems, building intelligent solutions, and transforming data into meaningful
+                  insights. I am committed to continuous learning, innovation, and developing impactful
+                  technology-driven solutions.
+                </p>
+                <div class="hero-badges">
+                  <span class="hero-badge"><i data-lucide="brain"></i> Predictive Modeling</span>
+                  <span class="hero-badge"><i data-lucide="network"></i> Neural Networks</span>
+                  <span class="hero-badge"><i data-lucide="bot"></i> AI Assistant </span>
+                </div>
+
+                <div class="hero-buttons">
+                  <a href="#projects" class="btn primary magnetic"><i data-lucide="eye"></i> View Projects</a>
+                  <a href="Rutvik Varankar Resume.pdf" class="btn outline magnetic" download><i
+                      data-lucide="download"></i>
+                    Download Resume</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI: PROJECT COUNT -->
+          <div class="dashboard-card kpi-card animate">
+            <div class="kpi-icon"><i data-lucide="folder-git-2"></i></div>
+            <div class="kpi-info">
+              <h3 class="counter" data-target="6">0</h3>
+              <p>Portfolio Projects</p>
+            </div>
+          </div>
+
+          <!-- KPI: INTERNSHIP COUNT -->
+          <div class="dashboard-card kpi-card animate">
+            <div class="kpi-icon"><i data-lucide="briefcase"></i></div>
+            <div class="kpi-info">
+              <h3 class="counter" data-target="2">0</h3>
+              <p>Work Internships</p>
+            </div>
+          </div>
+
+          <!-- KPI: CERTIFICATIONS COUNT -->
+          <div class="dashboard-card kpi-card animate">
+            <div class="kpi-icon"><i data-lucide="award"></i></div>
+            <div class="kpi-info">
+              <h3 class="counter" data-target="6">0</h3>
+              <p>Verified Credentials</p>
+            </div>
+          </div>
+
+          <!-- KPI: SKILLS INDEX (Radial progress ring) -->
+          <div class="dashboard-card accuracy-card animate">
+            <div class="circular-progress-container">
+              <svg class="progress-ring" width="120" height="120">
+                <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent"
+                  r="50" cx="60" cy="60" />
+                <circle class="progress-ring-circle" id="accuracyCircle" stroke="var(--accent)" stroke-width="8"
+                  fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+              </svg>
+              <div class="progress-percentage">91%</div>
+            </div>
+            <div class="accuracy-info">
+              <h4>Analytical Accuracy</h4>
+              <p>Precise algorithms with clean, validated datasets</p>
+            </div>
+          </div>
+
+          <!-- CORE SPECIALIZATION INDEX (Animated Profile Graph) -->
+          <div class="dashboard-card main-graph-card animate">
+            <div class="card-header-spark">
+              <h4>Specialization Matrix</h4>
+            </div>
+            <div class="chart-grid">
+              <div class="chart-bar">
+                <div class="chart-bar-info">
+                  <span>Modeling & Algorithms</span>
+                  <strong>98%</strong>
+                </div>
+                <div class="bar">
+                  <div class="bar-fill fill-modeling" data-width="98%"></div>
+                </div>
+              </div>
+              <div class="chart-bar">
+                <div class="chart-bar-info">
+                  <span>Visualization and Evaluation</span>
+                  <strong>94%</strong>
+                </div>
+                <div class="bar">
+                  <div class="bar-fill fill-viz" data-width="94%"></div>
+                </div>
+              </div>
+              <div class="chart-bar">
+                <div class="chart-bar-info">
+                  <span>Web Frameworks</span>
+                  <strong>90%</strong>
+                </div>
+                <div class="bar">
+                  <div class="bar-fill fill-sql" data-width="90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ACADEMIC HISTORY TIMELINE (Inline with overview) -->
+        <div class="dashboard-card animate">
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:20px;"><i data-lucide="graduation-cap"></i>
+            Academic Timeline</h3>
+
+          <div class="timeline">
+            <div class="timeline-card dashboard-card">
+              <div class="timeline-header">
+                <h3>MCA – Artificial Intelligence and Machine Learning Specialization</h3>
+                <span class="timeline-date">2025 – Present</span>
+              </div>
+              <div class="timeline-institution">D. Y. Patil College of Humanities and Sciences, Navi Mumbai</div>
+              <p>Focusing on neural networks, Natural language processing pipelines, Advance Java data structures,
+                machine learning algorithm
+                deployment and predictive analysis.</p>
+            </div>
+
+            <div class="timeline-card dashboard-card">
+              <div class="timeline-header">
+                <h3>BSc – Information Technology</h3>
+                <span class="timeline-date">2022 – 2025</span>
+              </div>
+              <div class="timeline-institution">Mumbai University</div>
+              <p>Graduated with a CGPA of 8.55. Built a strong foundational understanding of databases, application
+                architectures,statistics frameworks, analytical models along with fundamentals of computer networking
+                and Linux operating system.</p>
+            </div>
+
+            <div class="timeline-card dashboard-card">
+              <div class="timeline-header">
+                <h3>HSC (Science)</h3>
+                <span class="timeline-date">2020 – 2022</span>
+              </div>
+              <div class="timeline-institution">Maharashtra State Board</div>
+              <p>Percentage: 62.83% | Focused on Physics, Chemistry, Mathematics and Biology basics.</p>
+            </div>
+
+            <div class="timeline-card dashboard-card">
+              <div class="timeline-header">
+                <h3>SSC</h3>
+                <span class="timeline-date">Graduated 2020</span>
+              </div>
+              <div class="timeline-institution">Maharashtra State Board</div>
+              <p>Percentage: 87.60% | High scores in Mathematics, Science, and languages.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION: DATA ANALYTICS WORKSPACE -->
+      <section id="analytics" class="section">
+        <div class="container">
+          <h2 class="section-title text-scramble" data-value="ANALYTICS WORKSPACE">Analytics Workspace</h2>
+          <p class="section-subtitle">Real-time analytical graphs showcasing my technical competencies, code
+            distribution, and credential milestones.</p>
+
+          <div class="analytics-dashboard-grid">
+
+            <!-- Skill Radar Chart -->
+            <div class="dashboard-card chart-card animate">
+              <h3>Analytics Domain Radar</h3>
+              <div class="chart-container">
+                <canvas id="skillsRadarChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Tech Stack horizontal bar chart -->
+            <div class="dashboard-card chart-card animate">
+              <h3>Technology Stack Utilization</h3>
+              <div class="chart-container">
+                <canvas id="techStackBarChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Credential Distribution Doughnut -->
+            <div class="dashboard-card chart-card animate">
+              <h3>Certificate Provider Distribution</h3>
+              <div class="chart-container">
+                <canvas id="certDoughnutChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Learning Index Progress Line Chart -->
+            <div class="dashboard-card chart-card animate">
+              <h3>Milestone Index & Learning Curve</h3>
+              <div class="chart-container">
+                <canvas id="learningTimelineChart"></canvas>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SKILLS PANEL -->
+      <section id="skills" class="section">
+        <div class="container">
+          <h2 class="section-title text-scramble" data-value="TECHNICAL FAMILIARITY">Technical Familiarity</h2>
+          <p class="section-subtitle">A deep breakdown of core technical assets grouped by application fields.</p>
+
+          <div class="skills-grid">
+
+            <!-- Category 1: Languages -->
+            <div class="dashboard-card skills-group-card animate">
+              <h3><i data-lucide="code-2"></i> Languages</h3>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-info"><span>Python</span><strong>95%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="95%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Java</span><strong>90%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="85%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>SQL</span><strong>92%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="92%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>C++</span><strong>70%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="70%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 2: Web Frameworks -->
+            <div class="dashboard-card skills-group-card animate">
+              <h3><i data-lucide="monitor"></i> Web Frameworks</h3>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-info"><span>Flask</span><strong>92%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="92%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>FastAPI</span><strong>84%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="84%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Spring Framework</span><strong>80%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="80%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>MongoDB</span><strong>85%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="85%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 3: ML/DL Libraries -->
+            <div class="dashboard-card skills-group-card animate">
+              <h3><i data-lucide="workflow"></i> ML/DL Libraries</h3>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-info"><span>Scikit-Learn</span><strong>92%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="92%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>TensorFlow / Keras</span><strong>88%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="88%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>NLTK</span><strong>86%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="86%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Numpy, Pandas, Matplotlib</span><strong>90%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="90%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 4: Tools & Devops -->
+            <div class="dashboard-card skills-group-card animate">
+              <h3><i data-lucide="settings"></i> Tools & Devops</h3>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-info"><span>Git & GitHub</span><strong>88%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="88%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>VS Code</span><strong>95%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="95%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>PyCharm</span><strong>87%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="87%"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-info"><span>Jupyter Notebook</span><strong>90%</strong></div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-fill" data-width="90%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: RESEARCH PANEL -->
+      <section id="research" class="section">
+        <div class="container">
+          <h2 class="section-title text-scramble" data-value="RESEARCH & PUBLICATIONS">Research & Publications</h2>
+          <p class="section-subtitle">Applied research in Explainable AI and predictive analytics, turning model
+            predictions into decisions businesses can act on</p>
+
+          <!-- Research interest chips -->
+          <div class="research-interests animate">
+            <span class="research-chip"><i data-lucide="network"></i> Machine Learning</span>
+            <span class="research-chip"><i data-lucide="brain"></i> Deep Learning</span>
+            <span class="research-chip"><i data-lucide="message-square-text"></i> Natural Language Processing</span>
+          </div>
+
+          <!-- Research stats -->
+          <div class="research-stats">
+            <div class="dashboard-card kpi-card animate">
+              <div class="kpi-icon"><i data-lucide="file-text"></i></div>
+              <div class="kpi-info">
+                <h3 class="counter" data-target="1">0</h3>
+                <p>Research Papers</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research cards -->
+          <div class="research-grid">
+
+            <!-- Paper 1 -->
+            <div class="dashboard-card research-card animate">
+              <div class="research-card-top">
+                <span class="research-status published"><i data-lucide="check-circle-2"></i> Published</span>
+                <span class="research-year">2026</span>
+              </div>
+              <h3 class="research-title">Explainable AI (XAI) for Customer Retention: A Prescriptive Modelling Approach
+                Using Tree-Based Ensembles and SHAP</h3>
+              <p class="research-venue"><i data-lucide="landmark"></i> International Research Journal of Engineering and
+                Technology (IRJET)</p>
+              <p class="research-abstract">An Explainable AI framework for telecom customer retention. A cost-sensitive
+                Random Forest with a 0.40 threshold detects churners on the IBM Telco dataset (N=7,043), reaching 65.50%
+                churn recall. SHAP identifies the key drivers and customers are grouped into Low, Medium and High risk,
+                flagging 413 for targeted retention.</p>
+              <div class="research-tags">
+                <span class="research-tag">Explainable AI (XAI)</span>
+                <span class="research-tag">Tree-Based Ensembles</span>
+                <span class="research-tag">Customer Churn Prediction</span>
+                <span class="research-tag">Prescriptive Analytics</span>
+              </div>
+              <div class="research-actions">
+                <a href="Final_Research_Paper.pdf" target="_blank" class="research-btn"><i
+                    data-lucide="file-text"></i>Read Paper</a>
+                <a href="IRJET Certificate.jpg" target="_blank" class="research-btn certificate"><i
+                    data-lucide="award"></i> View Certificate</a>
+                <a href="https://github.com/RutvikVarankar/Research-Paper-Model" target="_blank" class="research-btn secondary"><i data-lucide="code-2"></i> Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: PROJECTS PANEL -->
+      <section id="projects" class="section">
+        <div class="container">
+          <h2 class="section-title text-scramble" data-value="PORTFOLIO HUB">Portfolio Hub</h2>
+          <p class="section-subtitle">Real-world applications built with Java, Python, and Web Integrations.</p>
+
+          <!-- Interactive filter bar -->
+          <div class="projects-filter-bar animate">
+            <button class="filter-btn active" data-filter="all">All Stack</button>
+            <button class="filter-btn" data-filter="Java">Java</button>
+            <button class="filter-btn" data-filter="Python">Python</button>
+            <button class="filter-btn" data-filter="Web">Web Dev</button>
+          </div>
+
+          <div class="project-grid">
+
+            <!-- Project 1: ChatConnect - Real time messaging space -->
+            <div class="dashboard-card project-card animate" data-category="Java">
+              <div>
+                <div class="project-card-header">
+                  <h3>ChatConnect</h3>
+                  <span class="project-tag">Java Spring</span>
+                </div>
+                <p class="project-desc">Developed a real-time chat application using Java, Spring Boot, MySQL, and
+                  WebSockets to enable instant
+                  messaging with real-time communication and a responsive user interface.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Java Developer</strong></li>
+                  <li><span>Duration:</span> <strong>1 Month</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/ChatConnect-A-realtime-messaging-space" target="_blank"
+                    class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2: PulmoScan — AI Based Lung Cancer Detection -->
+            <div class="dashboard-card project-card animate" data-category="Python">
+              <div>
+                <div class="project-card-header">
+                  <h3>PulmoScan</h3>
+                  <span class="project-tag">Python TensorFlow</span>
+                </div>
+                <p class="project-desc">Developed a deep learning-based lung cancer classification system using VGG16
+                  transfer learning to classify
+                  CT scan images into Benign, Malignant, and Normal categories.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Python Developer</strong></li>
+                  <li><span>Duration:</span> <strong>2 Months</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/Lung-Cancer-Detection-" target="_blank"
+                    class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3: ReelFeel - Sentiment Analyzer -->
+            <div class="dashboard-card project-card animate" data-category="Python">
+              <div>
+                <div class="project-card-header">
+                  <h3>ReelFeel</h3>
+                  <span class="project-tag">Python NLTK</span>
+                </div>
+                <p class="project-desc">Developed a deep learning-based movie review sentiment analyzer using TensorFlow
+                  and Keras to classify
+                  reviews as positive or negative through an interactive web interface.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Python Developer</strong></li>
+                  <li><span>Duration:</span> <strong>1 Months</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/Sentimental-Analysis-DL" target="_blank"
+                    class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 4: DietarySense - Personalized Meal Planner -->
+            <div class="dashboard-card project-card animate" data-category="Web">
+              <div>
+                <div class="project-card-header">
+                  <h3>DietarySense</h3>
+                  <span class="project-tag">React & Node.js</span>
+                </div>
+                <p class="project-desc">Developed a full-stack meal planning application with personalized recipes,
+                  automated meal plans, nutrition
+                  tracking, and grocery lists based on dietary preferences, allergies, and health goals.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Fullstack Developer</strong></li>
+                  <li><span>Duration:</span> <strong>4 Months</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/DietarySense-Project-Main" target="_blank"
+                    class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 5: AudioCompanion - Desktop Voice Assistant -->
+            <div class="dashboard-card project-card animate" data-category="Python">
+              <div>
+                <div class="project-card-header">
+                  <h3>AudioCompanion</h3>
+                  <span class="project-tag">Python</span>
+                </div>
+                <p class="project-desc">Developed an AI-powered desktop voice assistant with 20+ automation features for
+                  app control, YouTube,
+                  news, messaging, scheduling, translation, and focus mode using Vosk and pyttsx3</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Python Developer</strong></li>
+                  <li><span>Duration:</span> <strong>4 Months</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/AudioCompanion" target="_blank" class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 6: Dashboard Portfolio -->
+            <div class="dashboard-card project-card animate" data-category="Web">
+              <div>
+                <div class="project-card-header">
+                  <h3>Dashboard Portfolio</h3>
+                  <span class="project-tag">HTML, CSS & JavaScript</span>
+                </div>
+                <p class="project-desc">A complete web based platform for showcasing my projects, skills, academics
+                  achievements as well as my professional experience and knowledge.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Front-end Developer</strong></li>
+                  <li><span>Duration:</span> <strong>1 Month</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/AudioCompanion" target="_blank" class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 7: SnakeArcage Game -->
+            <div class="dashboard-card project-card animate" data-category="Web">
+              <div>
+                <div class="project-card-header">
+                  <h3>SnakeArcade Game</h3>
+                  <span class="project-tag">HTML, CSS & JavaScript</span>
+                </div>
+                <p class="project-desc">A simple implementation of the classic Snake game using HTML, CSS, and
+                  JavaScript but with a twist of modern design elements, new features, new difficulties, new levels, new
+                  modes and improved user experience</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Front-end Developer</strong></li>
+                  <li><span>Duration:</span> <strong>1 Months</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/SnakeArcadePro" target="_blank" class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 8: Ultimate-TIC-TAC-TOE -->
+            <div class="dashboard-card project-card animate" data-category="Web">
+              <div>
+                <div class="project-card-header">
+                  <h3>Ultimate-TIC-TAC-TOE</h3>
+                  <span class="project-tag">HTML, CSS & JavaScript</span>
+                </div>
+                <p class="project-desc">A modern twist on the classic TIC-TAC-TOE game with enhanced visuals and
+                  gameplay features with increased number of players. You can also play in different modes such as
+                  two-player, three-player as well as four-player.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Role:</span> <strong>Front-end Developer</strong></li>
+                  <li><span>Duration:</span> <strong>2 Months</strong></li>
+                  <li><span>Status:</span> <strong>Completed</strong></li>
+                </ul>
+                <div class="project-actions">
+                  <a href="https://github.com/RutvikVarankar/Ultimate-TIC-TAC-TOE" target="_blank"
+                    class="project-btn github">
+                    <i data-lucide="github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- UPCOMING ROADMAP WIDGETS -->
+          <h3 style="font-size:1.15rem; font-weight:700; margin:40px 0 20px;"><i data-lucide="milestone"></i> Upcoming
+            Projects</h3>
+          <div class="project-grid">
+
+            <div class="dashboard-card project-card animate" style="border-left: 4px solid var(--warning);">
+              <div>
+                <div class="project-card-header">
+                  <h3>ChatBot for college website</h3>
+                </div>
+                <p class="project-desc">Automated query system for handling common student inquiries about courses,
+                  schedules, faculty details, and campus facilities with instant response capabilities. Digital
+                  assistant providing students with quick access to academic information, deadline reminders, and campus
+                  resources through a conversational interface</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Domain:</span> <strong>AI & Machine Learning</strong></li>
+                  <li><span>Tech:</span> <strong>Python, NLP, Flask, AI</strong></li>
+                  <li><span>Status:</span> <strong>Planning Phase</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dashboard-card project-card animate" style="border-left: 4px solid var(--warning);">
+              <div>
+                <div class="project-card-header">
+                  <h3>Expense Tracker</h3>
+                </div>
+                <p class="project-desc">Personal finance application designed to track daily expenses, manage budgets,
+                  and monitor spending patterns through clear visual reports and analytics. A comprehensive
+                  money-management tool that enables users to record transactions, categorize spending, set savings
+                  goals, and gain better control over their financial habits.</p>
+              </div>
+              <div>
+                <ul class="project-metadata">
+                  <li><span>Domain:</span> <strong>Web Development</strong></li>
+                  <li><span>Tech:</span> <strong>React, Node.js, MongoDB, Chart.js</strong></li>
+                  <li><span>Status:</span> <strong>Development Phase</strong></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: CREDENTIALS (CERTIFICATIONS & INTERNSHIPS) -->
+      <section id="certificates" class="section">
+        <div class="container">
+
+          <h2 class="section-title text-scramble" data-value="VERIFIED CREDENTIALS">Verified Credentials</h2>
+          <p class="section-subtitle">A collection of industry simulations and specialized course credentials that I
+            have attained.</p>
+
+          <div class="credentials-grid">
+
+            <!-- Cert 1: Stanford - Machine Learning Specialization -->
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="stanford-ml">
+              <div class="cert-visual"><i data-lucide="bar-chart-2"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">S</div>
+                  <span class="cert-issuer">Stanford</span>
+                </div>
+                <h3 class="cert-card-title">Machine Learning Specialization</h3>
+                <p class="cert-short-desc">Specialized training in machine learning algorithms, neural networks, and
+                  deep learning techniques.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+            <!-- Cert 2: IIT Kharagpur - Introduction to Machine Learning -->
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="machine-learning">
+              <div class="cert-visual"><i data-lucide="brain"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">I</div>
+                  <span class="cert-issuer">IIT Kharagpur</span>
+                </div>
+                <h3 class="cert-card-title">Introduction to Machine Learning</h3>
+                <p class="cert-short-desc">Fundamentals of machine learning, including supervised and unsupervised
+                  learning techniques as well as model evaluation and selection.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+            <!-- Cert 3: IBM Coursera - Professional Full Stack Developer -->
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="full-stack-developer">
+              <div class="cert-visual"><i data-lucide="database"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">I</div>
+                  <span class="cert-issuer">IBM Coursera</span>
+                </div>
+                <h3 class="cert-card-title">Professional Full Stack Developer</h3>
+                <p class="cert-short-desc">Complete industrial experience in full-stack development, including modern
+                  frameworks and best practices.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+            <!-- Cert 4: CISCO - Introduction to Data Science -->
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="data-science-intro">
+              <div class="cert-visual"><i data-lucide="binary"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">C</div>
+                  <span class="cert-issuer">CISCO</span>
+                </div>
+                <h3 class="cert-card-title">Introduction to Data Science</h3>
+                <p class="cert-short-desc">Foundational concepts in data science, including data analysis,
+                  visualization, and statistical methods.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+            <!-- Cert 5: CISCO - Data Analytics Essentials -->
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="data-analytics-essen">
+              <div class="cert-visual"><i data-lucide="bar-chart"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">C</div>
+                  <span class="cert-issuer">CISCO</span>
+                </div>
+                <h3 class="cert-card-title">Data Analytics Essentials</h3>
+                <p class="cert-short-desc">Practical skills in data analysis and visualization, with a focus on
+                  real-world applications.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+            <!-- Cert 6: Robotic Process Automation -->
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="robotic-process-auto">
+              <div class="cert-visual"><i data-lucide="cog"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">R</div>
+                  <span class="cert-issuer">RPA</span>
+                </div>
+                <h3 class="cert-card-title">Robotic Process Automation</h3>
+                <p class="cert-short-desc">Learned to design and implement automated workflows to improve efficiency and
+                  reduce manual errors.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERNSHIPS -->
+          <h3 style="font-size:1.15rem; font-weight:700; margin:40px 0 20px;"><i data-lucide="briefcase"></i> Work
+            Experience</h3>
+          <div class="credentials-grid">
+
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="codetech">
+              <div class="cert-visual"><i data-lucide="globe"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">C</div>
+                  <span class="cert-issuer">CODETECH IT SOLUTIONS</span>
+                </div>
+                <h3 class="cert-card-title">Machine Learning Internship</h3>
+                <p class="cert-short-desc">Applied Scikit-learn for decision tree visualization, TF-IDF and Logistic
+                  Regression for sentiment analysis, TensorFlow for CNN-based image classification, and collaborative
+                  filtering for recommendation systems.
+                </p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+            <div class="dashboard-card cert-card cert-clickable animate" data-cert-id="codesoft">
+              <div class="cert-visual"><i data-lucide="monitor"></i></div>
+              <div class="cert-body">
+                <div class="cert-meta">
+                  <div class="cert-badge-logo">C</div>
+                  <span class="cert-issuer">CODESOFT PVT. LTD.</span>
+                </div>
+                <h3 class="cert-card-title">Machine Learning Internship</h3>
+                <p class="cert-short-desc">Developed machine learning and deep learning models for movie-genre
+                  classification, credit card fraud detection, customer churn prediction, SMS spam detection, and
+                  character-level text generation using LSTM.</p>
+                <div class="cert-click-notice"><i data-lucide="zoom-in"></i> Click for full report</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: CONTACT CENTRE -->
+      <section id="contact" class="section">
+        <div class="container">
+
+          <h2 class="section-title text-scramble" data-value="COMMUNICATION CENTRE">Communication Centre</h2>
+          <p class="section-subtitle">Submit a ping to trigger an outbound correspondence routing directly to me.</p>
+
+          <div class="contact-grid">
+
+            <!-- Contact Detail Info -->
+            <div class="dashboard-card contact-info-card animate">
+              <div>
+                <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:20px;">Contact Interface</h3>
+
+                <div class="contact-details">
+                  <div class="contact-item">
+                    <div class="contact-icon"><i data-lucide="mail"></i></div>
+                    <div class="contact-text">
+                      <h4>Direct Mail</h4>
+                      <p><a href="mailto:rutvik6404@gmail.com">rutvik6404@gmail.com</a></p>
+                    </div>
+                  </div>
+
+                  <div class="contact-item">
+                    <div class="contact-icon"><i data-lucide="phone"></i></div>
+                    <div class="contact-text">
+                      <h4>Outbound WhatsApp</h4>
+                      <p><a href="https://wa.me/918850522024" target="_blank">+91 88505 22024</a></p>
+                    </div>
+                  </div>
+
+                  <div class="contact-item">
+                    <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+                    <div class="contact-text">
+                      <h4>Current Location</h4>
+                      <p>Mumbai, Maharashtra, India</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social profiles links -->
+              <div>
+                <h4 style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:12px;">Social
+                  Hub Relays</h4>
+                <div class="social-links">
+                  <a href="https://github.com/RutvikVarankar" target="_blank" class="social-btn" aria-label="GitHub">
+                    <img src="icons/github.svg" alt="GitHub">
+                  </a>
+                  <a href="https://www.linkedin.com/in/rutvik-varankar-9695a3253/" target="_blank" class="social-btn"
+                    aria-label="LinkedIn">
+                    <img src="icons/linkdin.svg" alt="LinkedIn">
+                  </a>
+                  <a href="https://wa.me/918850522024" target="_blank" class="social-btn" aria-label="WhatsApp">
+                    <img src="icons/whatsapp.svg" alt="WhatsApp">
+                  </a>
+                  <a href="mailto:rutvik6404@gmail.com" class="social-btn" aria-label="Email">
+                    <img src="icons/gmail.svg" alt="Email">
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form widget -->
+            <div class="dashboard-card contact-form-card animate">
+              <h3>Dispatch Outbound Message</h3>
+
+              <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                  <label for="formName">Sender Identification (Name)</label>
+                  <input type="text" id="formName" name="name" class="form-input" placeholder="Enter name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="formEmail">Relay Point (Email)</label>
+                  <input type="email" id="formEmail" name="email" class="form-input" placeholder="name@domain.com"
+                    required>
+                </div>
+
+                <div class="form-group">
+                  <label for="formMessage">Information Payload (Message)</label>
+                  <textarea id="formMessage" name="message" class="form-input"
+                    placeholder="Type transmission content here..." required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit-btn">
+                  <i data-lucide="send"></i> Send Transmission
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>© 2026 Rutvik varankar | All rights reserved.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- PORTFOLIO CHATBOT -->
+  <div id="chatbotBackdrop" class="chatbot-backdrop hidden" aria-hidden="true"></div>
+  <div id="chatbotWidget" class="chatbot-widget" aria-live="polite">
+    <button type="button" id="chatbotToggle" class="chatbot-toggle" aria-label="Open portfolio assistant"
+      aria-expanded="false" aria-controls="chatbotPanel">
+      <i data-lucide="bot"></i>
+      <span class="chatbot-pulse"></span>
+    </button>
+
+    <div id="chatbotPanel" class="chatbot-panel hidden" role="dialog" aria-labelledby="chatbotTitle" aria-modal="true">
+      <header class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar">SW</div>
+          <div>
+            <h3 id="chatbotTitle">Portfolio Assistant</h3>
+            <span class="chatbot-status"><span class="chatbot-status-dot"></span> Online</span>
+          </div>
+        </div>
+        <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Close chat">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+
+      <div id="chatbotMessages" class="chatbot-messages" role="log" aria-relevant="additions">
+        <div class="chatbot-message bot">
+          <div class="chatbot-bubble">
+            Hi! I'm Rutvik's portfolio assistant. Ask me about his skills, projects, education, certifications, or how
+            to get in touch.
+          </div>
+        </div>
+      </div>
+
+      <div class="chatbot-quick-actions" id="chatbotQuickActions">
+        <button type="button" class="chatbot-chip" data-prompt="What are her top skills?">Top skills</button>
+        <button type="button" class="chatbot-chip" data-prompt="Show me her projects">Projects</button>
+        <button type="button" class="chatbot-chip" data-prompt="How can I contact her?">Contact</button>
+        <button type="button" class="chatbot-chip" data-prompt="Tell me about her education">Education</button>
+      </div>
+
+      <form id="chatbotForm" class="chatbot-input-area">
+        <label for="chatbotInput" class="sr-only">Type your message</label>
+        <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Ask about skills, projects..."
+          autocomplete="off" maxlength="300">
+        <button type="submit" class="chatbot-send" aria-label="Send message">
+          <i data-lucide="send"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
